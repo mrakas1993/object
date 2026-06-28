@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript: Объекты и ООП</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">JS Учебник</div>
+            <ul class="nav-links">
+                <li><a href="#objects">Объекты</a></li>
+                <li><a href="#nested">Вложенные структуры</a></li>
+                <li><a href="#methods">Методы и this</a></li>
+                <li><a href="#classes">Классы</a></li>
+                <li><a href="#prototypes">Прототипы</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle">Тема</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Объекты и ООП в JavaScript</h1>
+            <p>Интерактивный учебник с примерами кода</p>
+        </section>
+
+        <section id="objects" class="section">
+            <h2>1. Объекты и основы ООП</h2>
+            
+            <div class="theory">
+                <h3>Что такое объект?</h3>
+                <p><strong>Объект</strong> — это коллекция данных (свойств) и функций (методов). Всё в JavaScript является объектом: строки, числа, массивы — всё имеет свои свойства и методы.</p>
+                <p><strong>Свойство</strong> — это пара ключ-значение, например <code>name: "Ivan"</code>. Ключ — это имя свойства, значение — данные.</p>
+                <p><strong>Метод</strong> — это функция, привязанная к объекту. Например, <code>greet()</code> у объекта человек.</p>
+            </div>
+            
+            <div class="topic">
+                <h3>Создание объекта</h3>
+                <p>Самый простой способ создать объект — использовать <strong>литерал объекта</strong>. Это фигурные скобки <code>{}</code> с парами ключ-значение внутри.</p>
+                <div class="code-block">
+                    <div class="code">// Объект создаётся фигурными скобками
+// Каждое свойство: ключ: значение
+const person = {
+  name: "Ivan",        // строка
+  age: 25,             // число
+  isStudent: false     // логическое значение (boolean)
+};
+
+// Выводим объект в консоль
+console.log(person);</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Доступ к свойствам</h3>
+                <p>Есть <strong>два способа</strong> получить значение свойства:</p>
+                <ul>
+                    <li><strong>Точечная нотация</strong> — <code>person.name</code> — работает когда ключ валидный идентификатор</li>
+                    <li><strong>Скобочная нотация</strong> — <code>person["name"]</code> — работает всегда, нужна для ключей с пробелами</li>
+                </ul>
+                <div class="code-block">
+                    <div class="code">const user = {
+  name: "Ivan",
+  age: 25,
+  "favorite color": "blue"  // ключ с пробелом — только скобки!
+};
+
+// Точечная нотация: объект.ключ
+console.log(user.name);
+
+// Скобочная нотация: объект["ключ"]
+console.log(user["age"]);
+
+// Для ключа с пробелом — только скобки!
+console.log(user["favorite color"]);</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>4 способа создать объект</h3>
+                <p>В JavaScript объекты можно создавать разными способами:</p>
+                <ol>
+                    <li><strong>Литерал</strong> — <code>{ }</code> — самый короткий и популярный</li>
+                    <li><strong>Конструктор Object()</strong> — старый способ, почти не используется</li>
+                    <li><strong>Object.create()</strong> — задаёт прототип объекта</li>
+                    <li><strong>Фабричная функция</strong> — функция возвращает новый объект</li>
+                </ol>
+                <div class="code-block">
+                    <div class="code">// 1. Литерал — самый частый способ
+const obj1 = { key: "value" };
+
+// 2. Конструктор Object() — создаёт пустой объект
+const obj2 = new Object();
+obj2.key = "value";
+
+// 3. Object.create() — задаёт прототип (наследование)
+const proto = { role: "base" };
+const obj3 = Object.create(proto);  // obj3 наследует от proto
+obj3.key = "value";
+
+// 4. Фабричная функция — возвращает объект
+function createUser(name) {
+  return { 
+    name, 
+    createdAt: Date.now()  // timestamp создания
+  };
+}
+
+console.log("Литерал:", obj1.key);
+console.log("Object():", obj2.key);
+console.log("create():", obj3.key);
+console.log("Фабрика:", createUser("Ivan").name);</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Добавление, изменение, удаление</h3>
+                <p><strong>Добавить</strong> свойство — просто присвоить значение: <code>obj.newKey = value</code></p>
+                <p><strong>Изменить</strong> — присвоить новое значение тому же ключу</p>
+                <p><strong>Удалить</strong> — оператор <code>delete obj.key</code></p>
+                <div class="code-block">
+                    <div class="code">const car = { brand: "Toyota" };
+
+car.model = "Camry";   // добавляем новое свойство
+car.brand = "Honda";    // изменяем существующее
+delete car.brand;        // удаляем свойство
+
+console.log("После всех действий:", car);
+// Осталось только model: "Camry"</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Методы объекта</h3>
+                <p><strong>Метод</strong> — это функция внутри объекта. Методы позволяют объекту выполнять действия.</p>
+                <p>Внутри метода <code>this</code> ссылается на сам объект.</p>
+                <div class="code-block">
+                    <div class="code">const calculator = {
+  a: 10,  // свойство: число
+  b: 5,   // свойство: число
+  
+  // Метод add — складывает a и b
+  add() {
+    return this.a + this.b;  // this = calculator
+  },
+  
+  // Метод subtract — вычитает b из a
+  subtract() {
+    return this.a - this.b;
+  }
+};
+
+console.log("Сложение:", calculator.add());
+console.log("Вычитание:", calculator.subtract());</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Инкапсуляция</h3>
+                <p><strong>Инкапсуляция</strong> — принцип ООП, когда данные скрыты от прямого доступа. В JS нет настоящих приватных полей в объектах-литералах, но есть соглашение: свойства начинающиеся с <code>_</code> считаются "приватными".</p>
+                <p>Вместо прямого доступа к <code>_balance</code> используем методы <code>getBalance()</code>, <code>deposit()</code>, <code>withdraw()</code>.</p>
+                <div class="code-block">
+                    <div class="code">const bankAccount = {
+  _balance: 1000,  // _ = "приватное" свойство
+  
+  // Геттер — получить баланс
+  getBalance() {
+    return this._balance;
+  },
+  
+  // Метод — положить деньги
+  deposit(amount) {
+    if (amount > 0) {
+      this._balance += amount;  // увеличиваем баланс
+      return true;               // успех
+    }
+    return false;  // нельзя положить отрицательное
+  },
+  
+  // Метод — снять деньги
+  withdraw(amount) {
+    if (amount > 0 && amount <= this._balance) {
+      this._balance -= amount;  // уменьшаем баланс
+      return true;
+    }
+    return false;
+  }
+};
+
+console.log("Начальный баланс:", bankAccount.getBalance());
+bankAccount.deposit(500);   // положили 500
+console.log("После депозита:", bankAccount.getBalance());
+bankAccount.withdraw(200);   // сняли 200
+console.log("После снятия:", bankAccount.getBalance());</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>О ООП: 3 основных принципа</h3>
+                <p><strong>1. Инкапсуляция</strong> — объединение данных и методов, скрытие внутренней реализации</p>
+                <p><strong>2. Наследование</strong> — объекты могут наследовать свойства от других объектов</p>
+                <p><strong>3. Полиморфизм</strong> — один интерфейс, разная реализация</p>
+            </div>
+        </section>
+
+        <section id="nested" class="section">
+            <h2>2. Вложенные структуры</h2>
+            
+            <div class="theory">
+                <h3>Вложенность объектов</h3>
+                <p>Объекты могут содержать другие объекты. Это называется <strong>вложенностью</strong>. Глубина вложенности не ограничена.</p>
+                <p>Для доступа к глубоким свойствам используем цепочку точек: <code>company.address.city</code></p>
+            </div>
+            
+            <div class="topic">
+                <h3>Вложенные объекты</h3>
+                <p>У объекта <code>company</code> есть вложенные объекты <code>address</code> и <code>CEO</code>.</p>
+                <div class="code-block">
+                    <div class="code">const company = {
+  name: "TechCorp",
+  // address — объект внутри объекта
+  address: {
+    street: "Lenina",
+    city: "Moscow",
+    country: "Russia"
+  },
+  // CEO — тоже объект внутри
+  CEO: {
+    firstName: "Anna",
+    lastName: "Petrova"
+  }
+};
+
+// Доступ через точку: company.address.city
+console.log("Город компании:", company.address.city);
+
+// CEO — вложенный объект
+console.log("CEO:", company.CEO.firstName, company.CEO.lastName);</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Массивы в объектах</h3>
+                <p>Объекты могут содержать <strong>массивы</strong>, а массивы могут содержать объекты. Это очень распространённая структура данных.</p>
+                <div class="code-block">
+                    <div class="code">const playlist = {
+  title: "My Favorites",
+  // tracks — массив объектов
+  tracks: [
+    { title: "Song A", duration: 180 },  // объект в массиве
+    { title: "Song B", duration: 240 },
+    { title: "Song C", duration: 195 }
+  ],
+  // Метод считает общую длительность
+  totalDuration() {
+    return this.tracks.reduce(function(sum, track) {
+      return sum + track.duration;
+    }, 0);
+  }
+};
+
+// Первый трек: массив[индекс].свойство
+console.log("Первый трек:", playlist.tracks[0].title);
+
+// Вызов метода объекта
+console.log("Общая длительность:", playlist.totalDuration(), "сек");</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Глубокое клонирование</h3>
+                <p><strong>Проблема:</strong> если скопировать объект через <code>=</code>, копия будет ссылкой на тот же объект (мутация изменит оригинал).</p>
+                <p><strong>Решение:</strong> глубокое клонирование — рекурсивное копирование всех вложенных объектов.</p>
+                <div class="code-block">
+                    <div class="code">// Функция глубокого клонирования
+function deepClone(obj) {
+  // Примитивы (числа, строки) возвращаем как есть
+  if (obj === null || typeof obj !== "object") return obj;
+  
+  // Массивы — клонируем каждый элемент
+  if (Array.isArray(obj)) {
+    return obj.map(function(item) { return deepClone(item); });
+  }
+  
+  // Объекты — создаём новый и клонируем каждое свойство
+  const cloned = {};
+  for (var key in obj) {
+    if (obj.hasOwnProperty(key)) {
+      cloned[key] = deepClone(obj[key]);
+    }
+  }
+  return cloned;
+}
+
+const original = { a: 1, b: { c: [1, 2, 3] } };
+const clone = deepClone(original);
+
+// Мутация клона НЕ влияет на оригинал!
+clone.b.c.push(4);
+
+console.log("Оригинал (не изменился!):", JSON.stringify(original));
+console.log("Клон (изменился):", JSON.stringify(clone));</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="methods" class="section">
+            <h2>3. Методы объектов и this</h2>
+            
+            <div class="theory">
+                <h3>Что такое this?</h3>
+                <p><code>this</code> — это ссылка на <strong>объект-владелец</strong> выполняемого кода. Значение <code>this</code> зависит от того, где и как вызывается функция.</p>
+                <ul>
+                    <li>В методе объекта: <code>this</code> = объект, у которого вызван метод</li>
+                    <li>В обычной функции: <code>this</code> = глобальный объект (window/global)</li>
+                    <li>В стрелочной функции: <code>this</code> берётся из внешнего контекста</li>
+                </ul>
+            </div>
+            
+            <div class="topic">
+                <h3>this в методе объекта</h3>
+                <p>Когда мы вызываем <code>person.greet()</code>, внутри greet <code>this</code> равен <code>person</code>.</p>
+                <div class="code-block">
+                    <div class="code">const person = {
+  name: "Ivan",
+  // greet — метод объекта
+  greet() {
+    // this здесь = person
+    return "Привет, я " + this.name;
+  }
+};
+
+console.log(person.greet());
+console.log("this указывает на объект person:", person);</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>bind(), call(), apply()</h3>
+                <p><code>bind()</code>, <code>call()</code>, <code>apply()</code> — методы функции, которые <strong>принудительно задают this</strong>.</p>
+                <ul>
+                    <li><code>bind(obj)</code> — возвращает новую функцию с привязанным <code>this</code></li>
+                    <li><code>call(obj, arg1, arg2)</code> — вызывает функцию с <code>this</code>, аргументы через запятую</li>
+                    <li><code>apply(obj, [args])</code> — вызывает функцию с <code>this</code>, аргументы массивом</li>
+                </ul>
+                <div class="code-block">
+                    <div class="code">const car = { brand: "Toyota", getBrand: function() { return this.brand; } };
+const bike = { brand: "Honda" };
+
+// bind() — создаёт новую функцию с привязанным this
+const getBikeBrand = car.getBrand.bind(bike);
+console.log("bind:", getBikeBrand());
+
+const person1 = { name: "Ivan", age: 25 };
+const person2 = { name: "Maria", age: 30 };
+
+function introduce(city, country) {
+  return this.name + ", " + this.age + ", " + city + ", " + country;
+}
+
+// call() — вызывает сразу, аргументы через запятую
+console.log("call:", introduce.call(person1, "Moscow", "Russia"));
+
+// apply() — вызывает сразу, аргументы массивом
+console.log("apply:", introduce.apply(person2, ["London", "UK"]));</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Стрелочные функции и this</h3>
+                <p><strong>Проблема:</strong> обычная функция внутри setTimeout имеет свой <code>this</code> = window.</p>
+                <p><strong>Решение:</strong> стрелочная функция не имеет своего <code>this</code>, она берёт его из внешнего контекста.</p>
+                <div class="code-block">
+                    <div class="code">const counter = {
+  count: 0,
+  increment() {
+    // Стрелочная функция сохраняет this из increment()
+    setTimeout(() => {
+      this.count++;
+      console.log("Счётчик:", this.count);
+    }, 100);  // 100мс задержка
+  }
+};
+
+counter.increment();
+counter.increment();</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Цепочка методов (fluent interface)</h3>
+                <p>Если метод возвращает <code>this</code>, можно вызывать методы цепочкой: <code>obj.method1().method2().method3()</code></p>
+                <div class="code-block">
+                    <div class="code">// Фабрика счётчика
+function createCounter(initial) {
+  initial = initial || 0;
+  return {
+    count: initial,
+    
+    // increment возвращает this — можно чейнить
+    increment() {
+      this.count++;
+      return this;  // возвращаем сам объект
+    },
+    
+    decrement() {
+      this.count--;
+      return this;
+    },
+    
+    // getValue НЕ возвращает this (терминальный метод)
+    getValue() {
+      return this.count;
+    }
+  };
+}
+
+const counter = createCounter(10);
+
+// Цепочка вызовов
+counter.increment().increment().decrement();
+
+console.log("Результат:", counter.getValue());</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="classes" class="section">
+            <h2>4. Классы и наследование (ES6+)</h2>
+            
+            <div class="theory">
+                <h3>Что такое класс?</h3>
+                <p><strong>Класс</strong> — это "чертёж" объекта. Он описывает, какие свойства и методы будут у объекта.</p>
+                <p><code>class Person</code> — это рецепт, <code>new Person("Ivan")</code> — это конкретный объект (экземпляр).</p>
+                <ul>
+                    <li><code>constructor()</code> — вызывается при создании объекта</li>
+                    <li><code>this</code> — ссылка на создаваемый объект</li>
+                    <li><code>new</code> — оператор создания экземпляра</li>
+                </ul>
+            </div>
+            
+            <div class="topic">
+                <h3>Базовый класс</h3>
+                <p>Класс объявляется ключевым словом <code>class</code>. Конструктор <code>constructor()</code> вызывается при создании через <code>new</code>.</p>
+                <div class="code-block">
+                    <div class="code">// Объявление класса Person
+class Person {
+  // constructor — специальный метод
+  constructor(name, age) {
+    this.name = name;  // this = новый объект
+    this.age = age;
+  }
+  
+  // Метод greet
+  greet() {
+    console.log("Привет! Я " + this.name);
+  }
+  
+  // Метод getAge
+  getAge() {
+    return this.age;
+  }
+}
+
+// Создаём экземпляр класса
+const person = new Person("Ivan", 25);
+
+// Вызываем методы
+person.greet();
+console.log("Возраст:", person.getAge());</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Статические методы и геттеры</h3>
+                <p><strong>Статический метод</strong> — вызывается на классе, не на экземпляре: <code>Rectangle.createSquare(5)</code></p>
+                <p><strong>Геттер</strong> — метод без аргументов, вызывается как свойство: <code>rect.area</code> (без скобок)</p>
+                <div class="code-block">
+                    <div class="code">class Rectangle {
+  constructor(width, height) {
+    this.width = width;
+    this.height = height;
+  }
+  
+  // Статический метод — вызывается Rectangle.createSquare()
+  // Используется для создания частных случаев класса
+  static createSquare(side) {
+    return new Rectangle(side, side);
+  }
+  
+  // Геттер — вызывается как rect.area (без скобок!)
+  get area() {
+    return this.width * this.height;
+  }
+}
+
+const rect = new Rectangle(10, 5);
+const square = Rectangle.createSquare(7);  // статический вызов
+
+console.log("Прямоугольник:", rect.width + "x" + rect.height);
+console.log("Площадь через геттер:", rect.area);  // вызывается как свойство
+console.log("Квадрат:", square.width + "x" + square.height);</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Приватные поля (#)</h3>
+                <p>Приватные поля (Private fields) — настоящая инкапсуляция в JavaScript. Обозначаются <code>#</code> и недоступны снаружи класса.</p>
+                <p>Это официальная фича ES2022+, не соглашение, а реальное ограничение.</p>
+                <div class="code-block">
+                    <div class="code">class BankAccount {
+  // Приватные поля — только внутри класса
+  #balance;
+  #password;
+  
+  constructor(initialBalance, password) {
+    this.#balance = initialBalance;
+    this.#password = password;
+  }
+  
+  // Публичный метод для проверки баланса
+  getBalance(password) {
+    // Проверяем пароль
+    if (password !== this.#password) {
+      return "Доступ запрещён";
+    }
+    return this.#balance;
+  }
+  
+  // Метод для пополнения
+  deposit(amount, password) {
+    if (password !== this.#password) {
+      return "Доступ запрещён";
+    }
+    if (amount > 0) {
+      this.#balance += amount;
+      return true;
+    }
+    return false;
+  }
+}
+
+const account = new BankAccount(1000, "secret123");
+
+// Прямой доступ к #balance невозможен!
+// console.log(account.#balance);  // SyntaxError!
+
+console.log(account.getBalance("secret123"));  // 1000
+console.log(account.getBalance("wrong"));       // Доступ запрещён
+console.log(account.deposit(500, "secret123")); // true</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Наследование (extends, super)</h3>
+                <p><strong>Наследование</strong> позволяет создать класс на основе другого. Дочерний класс получает все свойства и методы родителя.</p>
+                <ul>
+                    <li><code>extends</code> — объявляет наследование</li>
+                    <li><code>super()</code> — вызывает конструктор родителя</li>
+                    <li>Дочерний класс может переопределить методы родителя</li>
+                </ul>
+                <div class="code-block">
+                    <div class="code">// Родительский класс
+class Animal {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+  
+  speak() {
+    console.log(this.name + " издаёт звук");
+  }
+}
+
+// Dog наследует от Animal
+class Dog extends Animal {
+  constructor(name, age, breed) {
+    super(name, age);  // вызываем конструктор Animal
+    this.breed = breed;
+  }
+  
+  // Переопределяем speak для Dog
+  speak() {
+    console.log(this.name + " лает: Гав!");
+  }
+  
+  // Новый метод, которого нет у Animal
+  fetch() {
+    console.log(this.name + " приносит мяч");
+  }
+}
+
+// Puppy наследует от Dog
+class Puppy extends Dog {
+  constructor(name, age, breed) {
+    super(name, age, breed);
+    this.isTeething = true;
+  }
+  
+  speak() {
+    console.log(this.name + " скулит: Пи-пи-пи!");
+  }
+}
+
+const animal = new Animal("Животное", 5);
+const dog = new Dog("Рекс", 3, "Овчарка");
+const puppy = new Puppy("Макс", 0.5, "Бульдог");
+
+animal.speak();   // Унаследованный метод
+dog.speak();      // Собственный метод
+puppy.speak();    // Метод Puppy
+dog.fetch();      // Метод Dog</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>instanceof</h3>
+                <p><code>instanceof</code> проверяет, принадлежит ли объект к какому-то классу (или его родителю).</p>
+                <div class="code-block">
+                    <div class="code">class Shape {}         // Родитель
+class Circle extends Shape {}  // Circle наследует Shape
+class Square extends Shape {}   // Square наследует Shape
+
+const circle = new Circle();
+const square = new Square();
+
+console.log("circle instanceof Circle:", circle instanceof Circle);  // true
+console.log("circle instanceof Shape:", circle instanceof Shape);      // true!
+console.log("circle instanceof Square:", circle instanceof Square);  // false
+
+// instanceof проверяет всю цепочку наследования
+// Circle наследует от Shape, поэтому circle instanceof Shape = true</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Mixins (примеси)</h3>
+                <p><strong>Mixin</strong> — объект с методами, которые добавляются к классу. Позволяют "примешивать" функциональность без наследования.</p>
+                <p><code>Object.assign(Duck.prototype, Flyable, Swimmable)</code> — копирует все методы Flyable и Swimmable в prototype Duck.</p>
+                <div class="code-block">
+                    <div class="code">// Mixin для летания
+const Flyable = {
+  fly() { console.log(this.name + " летает"); },
+  land() { console.log(this.name + " приземляется"); }
+};
+
+// Mixin для плавания
+const Swimmable = {
+  swim() { console.log(this.name + " плавает"); }
+};
+
+// Класс Duck
+class Duck {
+  constructor(name) { this.name = name; }
+}
+
+// Добавляем методы из миксинов в прототип Duck
+Object.assign(Duck.prototype, Flyable, Swimmable);
+
+const duck = new Duck("Дональд");
+
+// У утка теперь есть методы из обоих миксинов
+duck.fly();    // от Flyable
+duck.swim();   // от Swimmable
+duck.land();   // от Flyable</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="prototypes" class="section">
+            <h2>5. Прототипы</h2>
+            
+            <div class="theory">
+                <h3>Что такое прототип?</h3>
+                <p><strong>Прототип</strong> — это механизм наследования в JavaScript. Каждый объект имеет скрытое свойство <code>[[Prototype]]</code>, доступное через <code>__proto__</code>.</p>
+                <p>Когда мы обращаемся к свойству объекта и его там нет, JavaScript ищет его в прототипе, потом в прототипе прототипа и т.д. — это <strong>цепочка прототипов</strong>.</p>
+                <ul>
+                    <li><code>obj.__proto__</code> — прототип объекта</li>
+                    <li><code>Class.prototype</code> — прототип для объектов созданных через <code>new Class()</code></li>
+                    <li><code>Object.create(proto)</code> — создаёт объект с заданным прототипом</li>
+                </ul>
+            </div>
+            
+            <div class="topic">
+                <h3>Что такое прототип?</h3>
+                <p>У каждой функции есть свойство <code>.prototype</code>. При создании объекта через <code>new</code>, объект получает <code>__proto__</code> равный <code>Функция.prototype</code>.</p>
+                <div class="code-block">
+                    <div class="code">// Функция-конструктор
+function Person(name) {
+  this.name = name;
+}
+
+// У каждой функции есть prototype
+console.log("Person.prototype:", typeof Person.prototype);
+
+// При new Person создаётся объект с __proto__ = Person.prototype
+const person = new Person("Ivan");
+console.log("person.__proto__ === Person.prototype:", person.__proto__ === Person.prototype);
+
+// constructor.name — имя функции-конструктора
+console.log("Конструктор:", person.__proto__.constructor.name);</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Цепочка прототипов</h3>
+                <p><code>Object.create(animal)</code> создаёт объект <code>dog</code> с прототипом <code>animal</code>. Свойства и методы из прототипа доступны у потомка.</p>
+                <div class="code-block">
+                    <div class="code">// Создаём объект animal
+const animal = {
+  type: "animal",
+  breathe: function() { console.log("Дышу..."); }
+};
+
+// dog наследует от animal
+const dog = Object.create(animal);
+dog.sound = "Гав!";
+
+// dog унаследовал type и breathe от animal
+console.log("type:", dog.type);        // из прототипа
+dog.breathe();                          // из прототипа
+
+// Собственные свойства dog
+console.log("Собственные ключи:", Object.keys(dog));
+console.log("Все ключи:", Object.getOwnPropertyNames(dog));</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Наследование через прототип</h3>
+                <p>Классический способ наследования до ES6: создание функции-конструктора и ручное связывание прототипов через <code>Object.create()</code>.</p>
+                <div class="code-block">
+                    <div class="code">// Шаг 1: Конструктор Animal
+function Animal(name) {
+  this.name = name;
+}
+
+// Шаг 2: Методы на прототипе Animal
+Animal.prototype.speak = function() {
+  console.log(this.name + " издаёт звук");
+};
+
+// Шаг 3: Конструктор Dog
+function Dog(name, breed) {
+  Animal.call(this, name);  // вызываем Animal для this
+  this.breed = breed;
+}
+
+// Шаг 4: Связываем прототипы: Dog.prototype = Animal.prototype НЕПРАВИЛЬНО
+// Правильно: Object.create(Animal.prototype)
+Dog.prototype = Object.create(Animal.prototype);
+
+// Шаг 5: Переопределяем speak для Dog
+Dog.prototype.speak = function() {
+  console.log(this.name + " лает: Гав!");
+};
+
+// Шаг 6: Добавляем новый метод
+Dog.prototype.fetch = function() {
+  console.log(this.name + " приносит мяч");
+};
+
+const dog = new Dog("Рекс", "Овчарка");
+
+dog.speak();    // Собачий speak
+dog.fetch();    // Метод Dog
+console.log("dog instanceof Dog:", dog instanceof Dog);      // true
+console.log("dog instanceof Animal:", dog instanceof Animal); // true!</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Расширение встроенных прототипов</h3>
+                <p>Можно добавлять методы к встроенным объектам: <code>Array.prototype</code>, <code>String.prototype</code>, <code>Number.prototype</code>.</p>
+                <p><strong>Осторожно:</strong> это может конфликтовать с будущими стандартами языка. Используйте только для полифилов.</p>
+                <div class="code-block">
+                    <div class="code">// Добавляем метод sum() всем массивам
+Array.prototype.sum = function() {
+  return this.reduce(function(a, b) { return a + b; }, 0);
+};
+
+console.log([1, 2, 3, 4, 5].sum());  // 15
+
+// Добавляем repeat() всем строкам
+String.prototype.repeat = function(n) {
+  return Array(n).fill(this).join("");
+};
+
+console.log("abc".repeat(3));  // abcabcabc
+
+// Добавляем isEven() всем числам
+Number.prototype.isEven = function() {
+  return this % 2 === 0;
+};
+
+console.log("(4).isEven():", (4).isEven());  // true
+console.log("(7).isEven():", (7).isEven());  // false</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>hasOwnProperty</h3>
+                <p><code>hasOwnProperty()</code> проверяет, является ли свойство собственным (не унаследованным).</p>
+                <div class="code-block">
+                    <div class="code">const parent = { inherited: true };  // унаследуется
+const child = Object.create(parent);   // создаём с этим прототипом
+child.own = true;                      // собственное свойство
+
+// Проверяем собственные свойства
+console.log("'own' — своё?", child.hasOwnProperty("own"));        // true
+console.log("'inherited' — своё?", child.hasOwnProperty("inherited")); // false
+
+// Перебор собственных свойств
+for (var key in child) {
+  if (child.hasOwnProperty(key)) {
+    console.log("Своё свойство:", key);  // только "own"
+  }
+}</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="topic">
+                <h3>Классы = Синтаксический сахар</h3>
+                <p>Классы ES6 — это просто <strong>синтаксический сахар</strong> над прототипами. Запись <code>class { }</code> делает тоже самое, что функция + prototype.</p>
+                <div class="code-block">
+                    <div class="code">// КЛАСС (ES6+)
+class Cat {
+  constructor(name) { this.name = name; }
+  meow() { console.log(this.name + " мяукает"); }
+}
+
+// ПРОТОТИП (то же самое)
+function CatProto(name) { this.name = name; }
+CatProto.prototype.meow = function() { console.log(this.name + " мяукает"); };
+
+const cat1 = new Cat("Мурка");
+const cat2 = new CatProto("Васька");
+
+cat1.meow();
+cat2.meow();
+
+console.log("Результат одинаковый!");
+console.log("cat1 instanceof Cat:", cat1 instanceof Cat);
+console.log("cat2 instanceof CatProto:", cat2 instanceof CatProto);</div>
+                    
+                    <div class="output"></div>
+                </div>
+            </div>
+
+            <div class="theory">
+                <h3>Итого: Когда что использовать?</h3>
+                <ul>
+                    <li><strong>Объект-литерал</strong> — для простых структур данных</li>
+                    <li><strong>Фабричная функция</strong> — когда нужно создавать много однотипных объектов</li>
+                    <li><strong>Класс (ES6+)</strong> — для ООП с наследованием (рекомендуется)</li>
+                    <li><strong>Прототипы</strong> — для понимания как работает JS под капотом</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section cheat-sheet">
+            <h2>Шпаргалка</h2>
+            <div class="cheat-grid">
+                <div class="cheat-item">
+                    <h4>Объекты</h4>
+                    <code>{ key: value }</code>
+                    <p>Литерал, точечный и скобочный доступ</p>
+                </div>
+                <div class="cheat-item">
+                    <h4>Вложенность</h4>
+                    <code>obj.a.b.c</code>
+                    <p>Объекты внутри объектов</p>
+                </div>
+                <div class="cheat-item">
+                    <h4>this</h4>
+                    <code>bind(), call(), apply()</code>
+                    <p>Контекст вызова</p>
+                </div>
+                <div class="cheat-item">
+                    <h4>Классы</h4>
+                    <code>class extends super</code>
+                    <p>ES6 наследование</p>
+                </div>
+                <div class="cheat-item">
+                    <h4>Прототипы</h4>
+                    <code>__proto__, prototype</code>
+                    <code>Object.create()</code>
+                    <p>Цепочка наследования</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>JavaScript Учебник 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
