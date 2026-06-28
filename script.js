@@ -24,11 +24,7 @@ function highlightCode(codeElement, code) {
   let highlighted = code
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(comments, '<span class="comment">$1</span>')
-    .replace(strings, '<span class="string">$&</span>')
-    .replace(keywords, '<span class="keyword">$1</span>')
-    .replace(numbers, '<span class="number">$1</span>');
+    .replace(/>/g, '&gt;');
 
   codeElement.innerHTML = highlighted;
 }
